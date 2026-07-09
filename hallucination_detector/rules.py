@@ -14,10 +14,6 @@ from typing import Optional
 from .classifier import DetectionResult, HallucinationType, Severity
 
 
-def _extract_numeric_values(text: str) -> set[int]:
-    return {int(m.group()) for m in re.finditer(r"\d+", text)}
-
-
 def _check_capability_overreach(reply_id: str, knowledge_base: str) -> Optional[DetectionResult]:
     """检测能力越界：知识库以 '无（' 开头表示系统不具备该能力。"""
     if re.match(r"无[（(]", knowledge_base):

@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python main.py --mode mock)",
+      "Bash(python -c ' *)",
+      "Bash(python main.py --mode mock --output results.json)"
+    ]
+  }
+}

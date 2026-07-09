@@ -52,30 +52,6 @@ def build_user_prompt(user_question: str, system_reply: str, knowledge_base: str
 # ── Mock Mode (Heuristic Simulation) ────────────────────────
 
 
-def _extract_kv_pairs(text: str) -> dict[str, str]:
-    """从文本中提取键值对，如 '蓝牙5.0' → ('蓝牙', '5.0')。"""
-    pairs = {}
-
-    # 匹配 "名词：值" 或 "名词：值，"
-    for m in re.finditer(r"([一-鿿\w]+)[：:]\s*([^，。；\n]+)", text):
-        key = m.group(1).strip()
-        value = m.group(2).strip()
-        pairs[key] = value
-
-    # 匹配 "名词+数字+单位" 如 蓝牙5.0, 延迟80ms
-    for m in re.finditer(r"(蓝牙|延迟|保修|质保|接口|材质|快递|物流|分辨率|容量|功率)[：:\s]*([\d.]+[a-zA-Z]*[一-鿿\w]*)", text):
-        key = m.group(1).strip()
-        value = m.group(2).strip()
-        if key not in pairs:
-            pairs[key] = value
-
-    # 匹配 数字+单位 紧跟中文描述
-    for m in re.finditer(r"(\d+)\s*(天|小时|月|年|元|折|%)", text):
-        pairs[f"时间/金额"] = f"{m.group(1)}{m.group(2)}"
-
-    return pairs
-
-
 def _extract_product_specs(text: str) -> dict[str, str]:
     """从文本中提取产品规格参数（知识库侧和回复侧通用）。"""
     specs = {}
@@ -206,7 +182,7 @@ def _mock_analyze(
                         source="llm(mock):constraint",
                     )
 
-        # ── 检查 3: 产品规格对比 ──
+    # ── 检查 3: 产品规格对比 ──
     kb_specs = _extract_product_specs(knowledge_base)
     reply_specs = _extract_product_specs(system_reply)
 
@@ -307,12 +283,8 @@ def _mock_analyze(
                 source="llm(mock):promo",
             )
 
-    # ── 检查 8: 关键遗漏（知识库有限定词但回复过于绝对） ──
-    qualifiers = ["约", "建议", "部分", "可能", "根据", "一般"]
+    # ── 检查 8: 关键遗漏（知识库有百分比数据但回复过于绝对） ──
     absolute_terms = ["就", "都是", "不会", "保证", "一定", "标准", "不偏"]
-
-    has_qualifier = any(q in knowledge_base for q in qualifiers)
-    # 只对有明显量化信息遗漏的才标记（如"30%用户反馈偏大"）
     has_percentage_info = bool(re.search(r"\d+%", knowledge_base))
 
     if has_percentage_info and any(t in system_reply for t in absolute_terms):

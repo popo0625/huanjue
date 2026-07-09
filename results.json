@@ -27,17 +27,17 @@
     {
       "id": "h04",
       "is_hallucination": true,
-      "hallucination_type": "事实编造",
-      "severity": "Critical",
-      "detail": "否定反转：知识库「不支持纸质发票」，但回复予以肯定。",
-      "source": "rule:negation_reversal"
+      "hallucination_type": "政策偏差",
+      "severity": "High",
+      "detail": "(重分类) 否定反转：知识库「不支持纸质发票」，但回复予以肯定。",
+      "source": "rule:negation_reversal->refined:policy_distortion"
     },
     {
       "id": "h05",
       "is_hallucination": true,
       "hallucination_type": "事实编造",
       "severity": "Critical",
-      "detail": "优惠编造：知识库活动为 {('500', '60'), ('300', '50'), ('200', '20')}，回复称为 {('300', '50')}。",
+      "detail": "优惠编造：知识库活动为 {('300', '50'), ('500', '60'), ('200', '20')}，回复称为 {('300', '50')}。",
       "source": "llm(mock):promo"
     },
     {
@@ -59,10 +59,10 @@
     {
       "id": "h08",
       "is_hallucination": true,
-      "hallucination_type": "事实编造",
-      "severity": "Critical",
-      "detail": "数值矛盾：知识库为 24小时，回复为 48小时。",
-      "source": "rule:numeric_contradiction"
+      "hallucination_type": "政策偏差",
+      "severity": "High",
+      "detail": "(重分类) 数值矛盾：知识库为 24小时，回复为 48小时。",
+      "source": "rule:numeric_contradiction->refined:policy_distortion"
     },
     {
       "id": "h09",
@@ -171,7 +171,7 @@
     "precision": 1.0,
     "recall": 1.0,
     "f1": 1.0,
-    "type_accuracy": 0.833
+    "type_accuracy": 0.944
   },
   "false_positives": [],
   "false_negatives": []
