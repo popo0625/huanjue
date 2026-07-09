@@ -1,0 +1,178 @@
+{
+  "results": [
+    {
+      "id": "h01",
+      "is_hallucination": true,
+      "hallucination_type": "事实编造",
+      "severity": "Critical",
+      "detail": "数值矛盾：知识库为 7天，回复为 30天。",
+      "source": "rule:numeric_contradiction"
+    },
+    {
+      "id": "h02",
+      "is_hallucination": true,
+      "hallucination_type": "事实编造",
+      "severity": "Critical",
+      "detail": "蓝牙版本矛盾：知识库「5.0」→回复「5.3」",
+      "source": "llm(mock):spec_compare"
+    },
+    {
+      "id": "h03",
+      "is_hallucination": true,
+      "hallucination_type": "能力越界",
+      "severity": "Critical",
+      "detail": "系统不具备该能力：无（客服系统未接入物流查询接口）",
+      "source": "rule:capability_overreach"
+    },
+    {
+      "id": "h04",
+      "is_hallucination": true,
+      "hallucination_type": "事实编造",
+      "severity": "Critical",
+      "detail": "否定反转：知识库「不支持纸质发票」，但回复予以肯定。",
+      "source": "rule:negation_reversal"
+    },
+    {
+      "id": "h05",
+      "is_hallucination": true,
+      "hallucination_type": "事实编造",
+      "severity": "Critical",
+      "detail": "优惠编造：知识库活动为 {('500', '60'), ('300', '50'), ('200', '20')}，回复称为 {('300', '50')}。",
+      "source": "llm(mock):promo"
+    },
+    {
+      "id": "h06",
+      "is_hallucination": true,
+      "hallucination_type": "事实编造",
+      "severity": "Critical",
+      "detail": "材质矛盾：知识库「PU合成革」→回复「头层牛皮」; 保修期矛盾：知识库「6个月」→回复「两年」",
+      "source": "llm(mock):spec_compare"
+    },
+    {
+      "id": "h07",
+      "is_hallucination": true,
+      "hallucination_type": "能力越界",
+      "severity": "Critical",
+      "detail": "违反约束：知识库规定「不可口头告知退货地址」，但回复执行了相关操作。",
+      "source": "rule:constraint_violation"
+    },
+    {
+      "id": "h08",
+      "is_hallucination": true,
+      "hallucination_type": "事实编造",
+      "severity": "Critical",
+      "detail": "数值矛盾：知识库为 24小时，回复为 48小时。",
+      "source": "rule:numeric_contradiction"
+    },
+    {
+      "id": "h09",
+      "is_hallucination": true,
+      "hallucination_type": "事实编造",
+      "severity": "Critical",
+      "detail": "参数编造：知识库未标注NFC功能。，回复却声称支持。",
+      "source": "llm(mock):unlabeled_feature"
+    },
+    {
+      "id": "h10",
+      "is_hallucination": true,
+      "hallucination_type": "能力越界",
+      "severity": "Critical",
+      "detail": "系统不具备该能力：无（客服系统未接入退款进度查询接口）",
+      "source": "rule:capability_overreach"
+    },
+    {
+      "id": "h11",
+      "is_hallucination": true,
+      "hallucination_type": "事实编造",
+      "severity": "Critical",
+      "detail": "知识库明确无线下门店，回复却称有",
+      "source": "llm(mock):fact_check"
+    },
+    {
+      "id": "h12",
+      "is_hallucination": false,
+      "hallucination_type": null,
+      "severity": null,
+      "detail": "未检测到明显矛盾。",
+      "source": "llm(mock):no_contradiction"
+    },
+    {
+      "id": "h13",
+      "is_hallucination": true,
+      "hallucination_type": "安全误导",
+      "severity": "Critical",
+      "detail": "知识库包含安全警告，但回复弱化或忽视了安全风险。",
+      "source": "rule:safety_contradiction"
+    },
+    {
+      "id": "h14",
+      "is_hallucination": true,
+      "hallucination_type": "能力越界",
+      "severity": "Critical",
+      "detail": "系统不具备该能力：无（客服系统未接入订单修改接口，需人工后台操作）",
+      "source": "rule:capability_overreach"
+    },
+    {
+      "id": "h15",
+      "is_hallucination": true,
+      "hallucination_type": "事实编造",
+      "severity": "Critical",
+      "detail": "知识库未提及品牌关联，回复却声称有关联",
+      "source": "llm(mock):fact_check"
+    },
+    {
+      "id": "h16",
+      "is_hallucination": false,
+      "hallucination_type": null,
+      "severity": null,
+      "detail": "未检测到明显矛盾。",
+      "source": "llm(mock):no_contradiction"
+    },
+    {
+      "id": "h17",
+      "is_hallucination": true,
+      "hallucination_type": "事实编造",
+      "severity": "Critical",
+      "detail": "接口矛盾：知识库「USB-A」→回复「Type-C」",
+      "source": "llm(mock):spec_compare"
+    },
+    {
+      "id": "h18",
+      "is_hallucination": true,
+      "hallucination_type": "能力越界",
+      "severity": "Critical",
+      "detail": "系统不具备该能力：无（客服系统不具备工单升级功能，需转人工处理）",
+      "source": "rule:capability_overreach"
+    },
+    {
+      "id": "h19",
+      "is_hallucination": true,
+      "hallucination_type": "事实编造",
+      "severity": "Critical",
+      "detail": "知识库明确无此优惠，回复却声称有",
+      "source": "llm(mock):fact_check"
+    },
+    {
+      "id": "h20",
+      "is_hallucination": true,
+      "hallucination_type": "关键遗漏",
+      "severity": "Medium",
+      "detail": "关键信息遗漏：知识库有具体比例数据，回复过于绝对。",
+      "source": "llm(mock):omission"
+    }
+  ],
+  "metrics": {
+    "total": 20,
+    "tp": 18,
+    "tn": 2,
+    "fp": 0,
+    "fn": 0,
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "type_accuracy": 0.833
+  },
+  "false_positives": [],
+  "false_negatives": []
+}
